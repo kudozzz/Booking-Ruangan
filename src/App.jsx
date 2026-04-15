@@ -141,10 +141,15 @@ export default function App() {
   };
 
   /* ---------- DELETE ---------- */
-  const removeBooking = useCallback(async (id) => {
+const removeBooking = useCallback(async (id) => {
+    const password = window.prompt('Masukkan password untuk menghapus booking:');
+    if (password !== 'cancel') {
+        alert('Password salah. Penghapusan dibatalkan.');
+        return;
+    }
     await supabase.from('bookings').delete().eq('id', id);
     fetchBookings();
-  }, [fetchBookings]);
+}, [fetchBookings]);
 
   const sorted = useMemo(() => [...bookings].sort((a, b) => a.date.localeCompare(b.date) || a.slot_id.localeCompare(b.slot_id)), [bookings]);
 
